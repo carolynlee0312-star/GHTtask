@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>競品週報小幫手</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* VOICE work: a weekly newsroom-style brief, dense and exact
+   IDEA the Monday competitor brief: one share-of-voice strip, a league table, a ready-to-paste summary
+   PICTURE a full-width 100% share-of-voice strip (君悅 in orange) above per-brand bars with week-over-week change
+   COLOUR white panels on aluminium, black ink, orange #ff4f00 for 君悅 only, red/green only for change
+   TYPE Geist figures + Noto Sans TC
+   LAYOUT title + week; SOV strip full width; three readouts; tabs for 聲量/新聞/社群 tables; summary at the end. Phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#fff,#1d1f22);--ink:light-dark(#111214,#ecedef);--mute:light-dark(#5d6066,#9a9da3);--rule:light-dark(#d4d6d9,#33363b);--me:#ff4f00;--oth:light-dark(#7d828a,#6f747c);--up:light-dark(#1d6b3a,#5fd38d);--down:light-dark(#c8102e,#ff5a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Geist","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:700}
+h2{font-size:19px;margin:0 0 10px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 20px}
+.sub{color:var(--mute);margin:6px 0 0}
+.week{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.week label{color:var(--mute);font-size:15px}
+input,textarea{font:16px/1.3 "Geist","Noto Sans TC",sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:7px;padding:9px 10px;min-height:44px}
+textarea{width:100%;min-height:120px;font-size:14px;line-height:1.5}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--me);outline-offset:1px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px;margin-top:16px}
+.strip{display:flex;height:46px;border-radius:6px;overflow:hidden;margin:6px 0 8px}
+.strip span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;border-right:2px solid var(--panel)}
+.strip span:last-child{border-right:0}
+.keys{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute)}
+.keys i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.read{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.read .k{font-size:14px;color:var(--mute)}
+.read .v{font-size:clamp(28px,4vw,40px);font-weight:600;line-height:1.15;white-space:nowrap}
+.read .n{font-size:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:7px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font:500 16px "Geist","Noto Sans TC",sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:13px;color:var(--mute);font-weight:500;text-align:right;padding:6px 6px;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td{padding:4px 6px;border-top:1px solid var(--rule);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td input{width:88px;text-align:right;min-height:40px;padding:6px 8px}
+tr.me td:first-child{color:var(--me);font-weight:700}
+.bar{display:inline-block;height:10px;border-radius:2px;background:var(--oth);vertical-align:middle;margin-right:6px}
+tr.me .bar{background:var(--me)}
+.up{color:var(--up)}.down{color:var(--down)}
+.flag{display:inline-block;font-size:12px;font-weight:600;padding:1px 6px;border-radius:4px;border:1px solid currentColor;margin-left:4px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+button.b{min-height:44px;padding:0 16px;border-radius:7px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:500 16px "Geist","Noto Sans TC",sans-serif;cursor:pointer}
+button.b.p{background:var(--ink);color:var(--bg)}
+.msg{font-size:15px;min-height:1.4em;margin-top:8px}
+.summary{white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:14px;font-size:15px;line-height:1.7;overflow-wrap:anywhere}
+.alerts{margin:0;padding:0;list-style:none}
+.alerts li{padding:8px 0;border-top:1px solid var(--rule);overflow-wrap:anywhere}
+.alerts li:first-child{border-top:0}
+.note{font-size:14px;color:var(--mute)}
+.cf{display:inline-flex;align-items:center;gap:6px;min-height:40px;cursor:pointer;font-size:14px;color:var(--mute)}
+.cf input{width:22px;height:22px;min-height:0;accent-color:var(--me);margin:0}
+.cf.ok{color:var(--up)}
+.head{font-size:16px;margin:0 0 10px;padding:10px 12px;background:var(--bg);border-radius:8px;overflow-wrap:anywhere}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:7px;overflow:hidden}
+.seg button{min-height:40px;padding:0 14px;border:0;background:var(--panel);color:var(--ink);font:500 15px "Geist","Noto Sans TC",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Geist","Noto Sans TC",sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.reads{grid-template-columns:minmax(0,1fr)}.strip span{font-size:12px}}
+</style>
+</head>
+<body>
+<section class="band">
+<div class="wrap">
+ <div class="top">
+  <div>
+   <h1>競品週報小幫手</h1>
+   <p class="sub">台北君悅 vs 五家競品：聲量占比、新聞曝光、FB／IG 表現，數字貼進來就算好、寫好摘要。</p>
+  </div>
+  <div class="week"><label for="wk">週次</label><input id="wk" maxlength="30" style="width:220px"></div>
+ </div>
+
+ <div class="card">
+  <h2 id="sovT">本週聲量占比</h2>
+  <div class="strip" id="strip"></div>
+  <div class="keys" id="keys"></div>
+ </div>
+
+ <div class="reads" aria-live="polite">
+  <div class="read"><div class="k">君悅聲量占比</div><div class="v" id="r1">–</div><div class="n" id="n1"></div></div>
+  <div class="read"><div class="k">君悅新聞正面率</div><div class="v" id="r2">–</div><div class="n" id="n2"></div></div>
+  <div class="read"><div class="k">君悅 IG 每篇互動率</div><div class="v" id="r3">–</div><div class="n" id="n3"></div></div>
+ </div>
+
+ <div class="tabs" role="tablist">
+  <button role="tab" id="t-sov" aria-selected="true">聲量</button>
+  <button role="tab" id="t-news" aria-selected="false">新聞曝光</button>
+  <button role="tab" id="t-fb" aria-selected="false">FB</button>
+  <button role="tab" id="t-ig" aria-selected="false">IG</button>
+  <button role="tab" id="t-fan" aria-selected="false">粉絲追蹤</button>
+ </div>
+ <div class="card" style="margin-top:8px">
+  <div class="scroll"><table id="tbl"></table></div>
+  <p class="note" id="tnote"></p>
+ </div>
+ <div class="card" id="fanCard" hidden>
+  <div class="ctl">
+   <h2 id="fanT" style="margin:0">粉絲人數走勢</h2>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <div class="seg" role="group" aria-label="平台"><button id="p-ig" aria-pressed="true">IG</button><button id="p-fb" aria-pressed="false">FB</button></div>
+    <div class="seg" role="group" aria-label="顯示方式"><button id="m-n" aria-pressed="true">人數</button><button id="m-g" aria-pressed="false">累計成長 %</button></div>
+   </div>
+  </div>
+  <p class="head" id="fanHead"></p>
+  <div class="fig"><svg id="fanSvg" role="img" aria-label="各品牌粉絲人數走勢"></svg></div>
+  <div class="btns"><button class="b" id="copyH" type="button">複製粉絲歷史（貼到 Excel）</button></div>
+  <div class="msg" id="hmsg" role="status"></div>
+ </div>
+
+ <div class="grid2">
+  <div class="card">
+   <h2>本週摘要（可直接貼進週報）</h2>
+   <div class="summary" id="sum"></div>
+   <div class="btns"><button class="b p" id="copy" type="button">複製摘要</button></div>
+   <div class="msg" id="msg" role="status"></div>
+  </div>
+  <div class="card">
+   <h2>要寫原因的異常</h2>
+   <ul class="alerts" id="alerts"></ul>
+   <p class="note">週變化 ≥ +30% 或 ≤ −30% 會列在這裡，週報上要補一句原因。</p>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>從 Excel 一次貼上</h2>
+  <p class="note">第一列是欄名，順序不限；品牌名稱要和表格一致。可用的欄名（粉絲數用 FB粉絲、IG粉絲）：品牌、本週聲量、上週聲量、新聞則數、正面、負面、FB粉絲、FB貼文、FB互動、上週FB互動、IG粉絲、IG貼文、IG互動、上週IG互動。</p>
+  <label for="paste" class="note">貼在這裡（Tab 或逗號分隔）</label>
+  <textarea id="paste" placeholder="品牌	本週聲量	上週聲量&#10;台北君悅	412	380"></textarea>
+  <div class="btns">
+   <button class="b p" id="apply" type="button">套用貼上的數字</button>
+   <button class="b" id="roll" type="button">本週結束：存成上週，開新的一週</button>
+   <button class="b" id="reset" type="button">回到範例</button>
+  </div>
+  <div class="msg" id="pmsg" role="status"></div>
+ </div>
+ <p class="note" style="margin-top:14px">粉絲數：台北君悅 FB 約 8 萬、IG 約 1.5 萬為實際數字；競品 IG 取自各官方帳號頁面（2026-12-12 擷取，晶華／洲際／文華東方／遠東為頁面顯示的四捨五入 K 值），FB 取自網路搜尋快照（擷取日期不一，喜來登與遠東可能是舊數字）。粉絲數無法自動即時監測，每週要人工核對後勾選確認。「粉絲追蹤」第 41–48 週的走勢是由本週粉絲數倒推的虛構示範；聲量、新聞、貼文與互動數也都是虛構示範，不是實際監測結果。聲量與新聞數請用公司的輿情監測工具匯出；FB／IG 互動 = 心情 + 留言 + 分享（IG 為讚 + 留言 + 收藏 + 分享），每篇互動率 = 總互動 ÷ 貼文數 ÷ 粉絲數。資料只存在這台電腦的瀏覽器。</p>
+</div>
+</section>
+
+<script>
+{
+const BR=["台北君悅","台北喜來登","台北晶華","台北洲際","台北文華東方","台北遠東"];
+const F=["sov","sovL","news","pos","neg","fbF","fbP","fbE","fbEL","igF","igP","igE","igEL"];
+const ALIAS={"品牌":"brand","本週聲量":"sov","上週聲量":"sovL","新聞則數":"news","正面":"pos","負面":"neg","FB粉絲":"fbF","FB貼文":"fbP","FB互動":"fbE","上週FB互動":"fbEL","IG粉絲":"igF","IG貼文":"igP","IG互動":"igE","上週IG互動":"igEL"};
+const S=[[412,380,18,9,1,80000,6,4300,4100,15000,5,1100,780],[236,251,9,4,0,59000,4,2100,2300,6081,4,300,290],[388,402,16,7,2,198000,7,9800,11200,27600,6,2600,2450],[205,150,8,5,0,40000,3,1500,1550,10900,3,560,540],[264,270,11,8,0,264000,4,6800,6700,33000,4,2000,1900],[171,180,6,2,1,174000,5,2600,2800,14600,3,420,450]];
+const sample=()=>{const o=({wk:"2026 第 49 週（12/1–12/7）",rows:BR.map((b,i)=>Object.fromEntries([["brand",b],...F.map((f,j)=>[f,S[i][j]===null?"":String(S[i][j])])]))});o.hist=demoHist(o.rows);o.conf={"台北君悅":today()};return o};
+const KEY="weekly-comp-v4";
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+const confOf=b=>(st.conf||{})[b]||"";
+// demo history: weeks 41-48 back-computed from week 49 with small weekly growth (fictional trend)
+const GR=[[.002,.009],[.0005,.004],[.001,.006],[.008,.015],[.001,.007],[.0002,.003]];
+function demoHist(rows){let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;const H=[];
+ for(let w=48;w>=41;w--){const k=49-w;const f={};rows.forEach((r,i)=>{const back=(v,g)=>v===""?null:Math.round(Number(v)/Math.pow(1+g*(0.6+rnd()*0.8),k));f[r.brand]=[back(r.fbF,GR[i][0]),back(r.igF,GR[i][1])]});H.unshift({wk:`2026 第 ${w} 週`,f})}
+ return H}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>{const t=String(v??"").replace(/[,，\s]/g,"");if(t==="")return null;const x=Number(t);return Number.isFinite(x)&&x>=0?x:NaN};
+const fmt=n=>Math.round(n).toLocaleString("zh-TW");
+const pct=(n,d=1)=>n.toFixed(d)+"%";
+let st;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){st=null}
+if(!st||!Array.isArray(st.rows)||st.rows.length!==BR.length)st=sample();
+let tab="sov";
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+function wow(now,last){
+ if(now===null||last===null||Number.isNaN(now)||Number.isNaN(last))return {t:"–",k:"na"};
+ if(last===0)return now===0?{t:"0.0%",k:"flat",v:0}:{t:"新出現",k:"new"};
+ const v=(now-last)/last*100;const r=Math.round(v*10)/10;
+ return {t:(r>0?"+":"")+r.toFixed(1)+"%",k:r>0?"up":r<0?"down":"flat",v:r,big:Math.abs(r)>=30};
+}
+function rate(e,p,f){
+ if([e,p,f].some(x=>x===null||Number.isNaN(x)))return {t:"–",k:"na"};
+ if(p===0)return {t:"本週未發文",k:"none"};
+ if(f===0)return {t:"–",k:"na"};
+ const v=e/p/f*100;return {t:v.toFixed(2)+"%",v};
+}
+function calc(){
+ const R=st.rows.map(r=>{const o={brand:r.brand};F.forEach(f=>o[f]=num(r[f]));return o});
+ const bad=[];R.forEach(r=>F.forEach(f=>{if(Number.isNaN(r[f]))bad.push(r.brand)}));
+ const tot=R.reduce((a,r)=>a+(r.sov>0?r.sov:0),0);
+ R.forEach(r=>{
+  r.share=tot>0&&r.sov!==null&&!Number.isNaN(r.sov)?r.sov/tot*100:null;
+  r.sovW=wow(r.sov,r.sovL);
+  r.posR=r.news>0&&r.pos!==null&&!Number.isNaN(r.pos)?r.pos/r.news*100:null;
+  r.newsBad=r.news!==null&&(r.pos||0)+(r.neg||0)>r.news;
+  r.fbR=rate(r.fbE,r.fbP,r.fbF);r.igR=rate(r.igE,r.igP,r.igF);
+  r.fbW=wow(r.fbE,r.fbEL);r.igW=wow(r.igE,r.igEL);
+  const last=(st.hist||[]).length?st.hist[st.hist.length-1].f[r.brand]:null;
+  [["fb",0],["ig",1]].forEach(([p,k])=>{const now=r[p+"F"],prev=last?last[k]:null;
+   if(!Number.isFinite(now)||!Number.isFinite(prev)||prev<=0){r[p+"G"]=null;return}
+   const d=now-prev,g=d/prev*100;r[p+"G"]={d,g,t:(d>0?"+":"")+fmt(d),gt:(g>0?"+":"")+g.toFixed(2)+"%",k:d>0?"up":d<0?"down":"flat",big:g>=3,drop:d<0}});
+ });
+ // largest remainder: work in 0.1% units so the shares add to exactly 100.0%
+ const shares=R.filter(r=>r.share!==null).map(r=>{const u=r.share*10;return {b:r.brand,f:Math.floor(u+1e-9),rem:u-Math.floor(u+1e-9)}});
+ let left=shares.length?1000-shares.reduce((a,s)=>a+s.f,0):0;
+ [...shares].sort((a,b)=>b.rem-a.rem).forEach(s=>{if(left>0&&s.rem>1e-9){s.f++;left--}});
+ shares.forEach(s=>s.v=s.f/10);
+ R.forEach(r=>{const s=shares.find(x=>x.b===r.brand);r.shareShow=s?s.v:null});
+ return {R,tot,n:R.filter(r=>Number.isFinite(r.sov)).length,bad:[...new Set(bad)]};
+}
+const cls=w=>w.k==="up"?"up":w.k==="down"?"down":"";
+const wcell=w=>`<span class="${cls(w)}">${esc(w.t)}</span>${w.big?'<span class="flag '+cls(w)+'">異常</span>':""}`;
+const inp=(i,f)=>`<input id="${f}${i}" data-i="${i}" data-f="${f}" value="${esc(st.rows[i][f])}" inputmode="numeric" aria-label="${esc(st.rows[i].brand)} ${f}">`;
+const rankOf=(R,key)=>[...R].filter(r=>Number.isFinite(r[key])).sort((a,b)=>b[key]-a[key]).map(r=>r.brand);
+
+function drawTable(c){
+ const R=c.R,mx=Math.max(1,...R.map(r=>r.sov||0));
+ const H={sov:["品牌","本週聲量","上週聲量","占比","週變化"],news:["品牌","新聞則數","正面","負面","正面率"],fan:["品牌","FB 粉絲","週增加","成長率","IG 粉絲","週增加","成長率","人工確認"],fb:["品牌","粉絲","本週貼文","總互動","上週互動","每篇互動率","互動週變化"],ig:["品牌","粉絲","本週貼文","總互動","上週互動","每篇互動率","互動週變化"]}[tab];
+ const row=(r,i)=>{const me=i===0?' class="me"':"";
+  if(tab==="sov")return `<tr${me}><td>${esc(r.brand)}</td><td>${inp(i,"sov")}</td><td>${inp(i,"sovL")}</td><td><span class="bar" style="width:${(r.sov||0)/mx*60}px"></span>${r.shareShow===null?"–":pct(r.shareShow)}</td><td>${wcell(r.sovW)}</td></tr>`;
+  if(tab==="news")return `<tr${me}><td>${esc(r.brand)}</td><td>${inp(i,"news")}</td><td>${inp(i,"pos")}</td><td>${inp(i,"neg")}</td><td>${r.newsBad?'<span class="down">正負面超過則數</span>':r.news===0?"本週無新聞":r.posR===null?"–":pct(r.posR,0)}</td></tr>`;
+  if(tab==="fan"){const g=x=>x?`<td class="${cls(x)}">${esc(x.t)}</td><td class="${cls(x)}">${esc(x.gt)}${x.big||x.drop?'<span class="flag '+cls(x)+'">'+(x.drop?"掉粉":"暴增")+'</span>':""}</td>`:"<td>–</td><td>–</td>";
+   return `<tr${me}><td>${esc(r.brand)}</td><td>${inp(i,"fbF")}</td>${g(r.fbG)}<td>${inp(i,"igF")}</td>${g(r.igG)}<td><label class="cf${confOf(r.brand)?" ok":""}"><input type="checkbox" id="cf${i}" data-conf="${i}"${confOf(r.brand)?" checked":""}>${confOf(r.brand)?esc(confOf(r.brand).slice(5).replace("-","/")):"未確認"}</label></td></tr>`}
+  const p=tab;return `<tr${me}><td>${esc(r.brand)}</td><td>${inp(i,p+"F")}</td><td>${inp(i,p+"P")}</td><td>${inp(i,p+"E")}</td><td>${inp(i,p+"EL")}</td><td>${esc(r[p+"R"].t)}</td><td>${wcell(r[p+"W"])}</td></tr>`;};
+ $("tbl").innerHTML=`<thead><tr>${H.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${R.map(row).join("")}</tbody>`;
+ $("tnote").textContent={sov:`本週 ${c.n} 家合計 ${fmt(c.tot)} 則${c.n<6?"（有品牌沒填，占比不準）":""}。占比取到 0.1%，用最大餘數法分配尾數，合計恆為 100%。`,news:"正面率 = 正面 ÷ 新聞則數（中性 = 其餘）。",fan:`與上一筆紀錄比較（${(st.hist||[]).length?esc(st.hist[st.hist.length-1].wk):"還沒有紀錄"}）。每週按「本週結束」時自動存下粉絲數，目前已有 ${(st.hist||[]).length} 週紀錄。週成長 ≥ 3% 標「暴增」、減少標「掉粉」。粉絲數請到 Meta 後台或官方帳號頁面核對後勾選「人工確認」；改過數字或開新的一週都要重新確認。`,fb:"每篇互動率 = 總互動 ÷ 貼文數 ÷ 粉絲數。",ig:"每篇互動率 = 總互動 ÷ 貼文數 ÷ 粉絲數。"}[tab];
+}
+let plat=1,mode="n";
+const COLS=["var(--me)","#4a4f57","#6b7079","#8b9098","#a9adb3","#c4c7cb"];
+const shortWk=w=>{const m=String(w||"").match(/第\s*(\d+)\s*週/);return m?"W"+m[1]:String(w||"本週").slice(0,6)};
+const kfmt=(v,n)=>Math.abs(v)>=(n?1e3:1e4)?(v/1e3).toFixed(v>=1e5?0:1).replace(/\.0$/,"")+"K":fmt(v);
+function snap(){const f={};st.rows.forEach(r=>{const a=num(r.fbF),b=num(r.igF);f[r.brand]=[Number.isFinite(a)?a:null,Number.isFinite(b)?b:null]});return f}
+function drawFan(){
+ const s=$("fanSvg");if(!s||$("fanCard").hidden)return;
+ {const R=calc().R,P=plat?"ig":"fb",nm=plat?"IG":"FB";const rk=rankOf(R.map(r=>({brand:r.brand,v:r[P+"G"]?r[P+"G"].g:null})),"v");
+  const me=R[0][P+"G"],top=rk[0]?R.find(r=>r.brand===rk[0])[P+"G"]:null,drop=R.filter(r=>r[P+"G"]&&r[P+"G"].drop).map(r=>r.brand.replace("台北",""));
+  const nc=BR.filter(b=>confOf(b)).length;
+  const same=rk.length&&R.every(r=>!r[P+"G"]||r[P+"G"].d===0);
+  $("fanHead").textContent=same?`${nm} 粉絲數和上週完全相同，還沒更新本週數字。｜人工確認 ${nc}／6 家`:rk.length?`${nm} 週成長最快：${rk[0].replace("台北","")} ${top.gt}｜${rk[0]==="台北君悅"?"君悅成長最快":"君悅 "+(me?me.gt+"，第 "+(rk.indexOf("台北君悅")+1)+" 名":"沒有資料")}｜掉粉：${drop.length?drop.join("、"):"無"}｜人工確認 ${nc}／6 家`:`${nm} 還沒有上週紀錄，按「本週結束」後下週就看得到成長。｜人工確認 ${nc}／6 家`}
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const pts=[...(st.hist||[]),{wk:st.wk||"本週",f:snap()}];
+ $("fanT").textContent=`${plat?"IG":"FB"} ${mode==="n"?"粉絲人數走勢":"累計成長（第一筆 = 0%）"}｜${pts.length} 週`;
+ const series=BR.map((b,i)=>{let base=null;const v=pts.map(p=>{const x=p.f[b]?p.f[b][plat]:null;if(!Number.isFinite(x))return null;if(mode==="g"){if(base===null)base=x;return base>0?(x/base-1)*100:null}return x});return {b,i,v}}).filter(S=>S.v.some(x=>x!==null));
+ const all=series.flatMap(S=>S.v.filter(x=>x!==null));
+ if(!all.length||pts.length<2){s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle">${pts.length<2?"至少要有一週紀錄才畫得出走勢：每週按「本週結束」就會累積。":"還沒有粉絲數字。"}</text>`;return}
+ let lo=Math.min(...all),hi=Math.max(...all);if(mode==="g"){lo=Math.min(0,lo);hi=Math.max(0,hi)}if(hi===lo){hi+=1;lo-=1}
+ const raw=(hi-lo)/4,mag=Math.pow(10,Math.floor(Math.log10(raw))),step=[1,2,2.5,5,10].map(x=>x*mag).find(x=>x>=raw);
+ lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;
+ const narrow=W<520,mL=narrow?44:56,mR=narrow?92:120,mT=12,mB=28;
+ const X=k=>mL+(W-mL-mR)*(pts.length===1?0:k/(pts.length-1)),Y=v=>mT+(H-mT-mB)*(1-(v-lo)/(hi-lo));
+ const ticks=[];for(let t=lo;t<=hi+step/2;t+=step)ticks.push(t);
+ let g=ticks.map(t=>`<line x1="${mL}" x2="${W-mR}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--rule)"/><text x="${mL-6}" y="${Y(t)+4}" text-anchor="end">${mode==="n"?kfmt(t,1):(Math.round(t*10)/10)+"%"}</text>`).join("");
+ pts.forEach((p,k)=>{if(narrow&&k%2&&k!==pts.length-1)return;g+=`<text x="${X(k)}" y="${H-8}" text-anchor="middle">${esc(shortWk(p.wk))}</text>`});
+ const labels=[];
+ series.forEach(S=>{let d="";S.v.forEach((v,k)=>{if(v===null)return;d+=(d&&S.v[k-1]!==null?"L":"M")+X(k).toFixed(1)+" "+Y(v).toFixed(1)});
+  const me=S.i===0;g+=`<path d="${d}" fill="none" stroke="${COLS[S.i]}" stroke-width="${me?3.5:2}" stroke-linejoin="round"/>`;
+  const k=S.v.length-1-[...S.v].reverse().findIndex(v=>v!==null);labels.push({S,y:Y(S.v[k]),x:X(k),v:S.v[k]})});
+ labels.sort((a,b)=>a.y-b.y);for(let j=1;j<labels.length;j++)if(labels[j].y-labels[j-1].y<16)labels[j].y=labels[j-1].y+16;
+ const over=labels.length?labels[labels.length-1].y-(H-mB):0;if(over>0)labels.forEach(l=>l.y-=over);
+ labels.forEach(l=>{const me=l.S.i===0;g+=`<circle cx="${l.x}" cy="${Y(l.v)}" r="${me?4.5:3}" fill="${COLS[l.S.i]}"/><text x="${l.x+8}" y="${l.y+4}" style="fill:${me?"var(--me)":"var(--ink)"};font-weight:${me?700:400}">${esc(narrow?l.S.b.replace("台北","").slice(0,2):l.S.b.replace("台北",""))} ${mode==="n"?kfmt(l.v,narrow):(l.v>0?"+":"")+l.v.toFixed(1)+"%"}</text>`});
+ s.innerHTML=g;
+}
+const fanRO=new ResizeObserver(()=>drawFan());fanRO.observe($("fanSvg"));
+function render(full){
+ const c=calc(),R=c.R,me=R[0];
+ $("wk").value=st.wk;
+ $("fanCard").hidden=tab!=="fan";
+ if(full!==false)drawTable(c);
+ else{ // update computed cells only, keep focus
+  const keep=document.activeElement&&document.activeElement.id;drawTable(c);if(keep&&$(keep)){const el=$(keep);el.focus();const L=el.value.length;try{el.setSelectionRange(L,L)}catch(e){}}
+ }
+ const cols=["var(--me)","#4a4f57","#6b7079","#8b9098","#a9adb3","#c4c7cb"];
+ $("strip").innerHTML=c.tot>0?R.map((r,i)=>r.shareShow>0?`<span style="width:${r.shareShow}%;background:${cols[i]}" title="${esc(r.brand)}">${r.shareShow>=8?esc(pct(r.shareShow)):""}</span>`:"").join(""):'<span style="width:100%;background:var(--rule);color:var(--mute)">還沒有本週聲量數字</span>';
+ $("keys").innerHTML=R.map((r,i)=>`<span><i style="background:${cols[i]}"></i>${esc(r.brand.replace("台北",""))} ${r.shareShow===null?"–":pct(r.shareShow)}</span>`).join("");
+ const sr=rankOf(R,"share");
+ $("sovT").textContent=st.wk?`${st.wk} 聲量占比`:"本週聲量占比";
+ $("r1").textContent=me.shareShow===null?"–":pct(me.shareShow);
+ $("n1").innerHTML=me.shareShow===null?"":`六家第 ${sr.indexOf(me.brand)+1} 名｜聲量週變化 ${wcell(me.sovW)}`;
+ $("r2").textContent=me.news===0?"無新聞":me.posR===null?"–":pct(me.posR,0);
+ $("n2").textContent=me.news>0?`${fmt(me.news)} 則新聞，正面 ${fmt(me.pos||0)}、負面 ${fmt(me.neg||0)}`:"";
+ $("r3").textContent=me.igR.t;
+ const igr=rankOf(R.map(r=>({brand:r.brand,v:r.igR.v??null})),"v");
+ $("n3").textContent=me.igR.v!==undefined?`${igr.length===6?"六家":"有資料的 "+igr.length+" 家中"}第 ${igr.indexOf(me.brand)+1} 名；FB 每篇 ${me.fbR.t}`:"";
+ // alerts
+ if(tab==="fan")drawFan();
+ const al=[];
+ if(st.stale&&st.stale.length)al.push(`<li class="down"><b>上次貼上沒有更新：${esc(st.stale.join("、"))}。</b>請到表格補上本週數字，否則占比與排名不準。</li>`);
+ if(c.bad.length)al.push(`<li class="down">這些品牌有無效數字（負數或非數字），相關計算略過：${esc(c.bad.join("、"))}</li>`);
+ R.forEach(r=>{[["聲量",r.sovW],["FB 互動",r.fbW],["IG 互動",r.igW]].forEach(([k,w])=>{if(w.big)al.push(`<li><b>${esc(r.brand)}</b> ${k} <span class="${cls(w)}">${esc(w.t)}</span>，請補原因。</li>`);else if(w.k==="new")al.push(`<li><b>${esc(r.brand)}</b> ${k}上週為 0，本週新出現。</li>`)});
+  [["FB",r.fbG],["IG",r.igG]].forEach(([k,x])=>{if(x&&x.drop)al.push(`<li><b>${esc(r.brand)}</b> ${k} 粉絲減少 <span class="down">${esc(x.t)}</span>，請確認原因。</li>`);else if(x&&x.big)al.push(`<li><b>${esc(r.brand)}</b> ${k} 粉絲週成長 <span class="up">${esc(x.gt)}</span>，查是否有抽獎或活動。</li>`)});
+  if(r.newsBad)al.push(`<li class="down"><b>${esc(r.brand)}</b> 正面 + 負面超過新聞則數，請檢查。</li>`);
+  if(r.neg>0)al.push(`<li><b>${esc(r.brand)}</b> 有 ${fmt(r.neg)} 則負面新聞，建議附標題。</li>`)});
+ const unc=BR.filter(b=>!confOf(b));if(unc.length)al.push(`<li>粉絲數還沒人工確認：${esc(unc.join("、"))}。請到 Meta 後台或官方帳號頁面核對後，在「粉絲追蹤」勾選。</li>`);
+ $("alerts").innerHTML=al.join("")||"<li>本週沒有需要說明的異常。</li>";
+ $("sum").textContent=summary(c,sr,igr);
+}
+function summary(c,sr,igr){
+ const R=c.R,me=R[0];if(c.tot===0)return "請先填本週聲量。";
+ if(me.shareShow===null)return "君悅本週聲量不是有效數字，請先改正，摘要才會產生。";
+ const top=R.find(r=>r.brand===sr[0]);
+ const big=R.filter(r=>r.sovW.big).map(r=>`${r.brand}（${r.sovW.t}）`);
+ const newsTop=rankOf(R,"news")[0];
+ const fbr=rankOf(R.map(r=>({brand:r.brand,v:r.fbR.v??null})),"v");
+ const L=[];
+ L.push(`【聲量】${st.wk||"本週"}${c.n===6?"六家":" "+c.n+" 家（缺 "+(6-c.n)+" 家）"}合計 ${fmt(c.tot)} 則，君悅占 ${pct(me.shareShow)}，排名第 ${sr.indexOf(me.brand)+1}${me.sovW.k!=="na"?`，聲量較上週 ${me.sovW.t}`:""}。${top.brand===me.brand?"本週聲量第一。":`第一名為${top.brand}（${pct(top.shareShow)}）。`}${big.length?`週變化超過 ±30%：${big.join("、")}。`:""}`);
+ L.push(`【新聞】君悅 ${fmt(me.news||0)} 則${me.news>0?`，正面 ${fmt(me.pos||0)} 則、負面 ${fmt(me.neg||0)} 則`:""}${newsTop?`；曝光最多為${newsTop}（${fmt(R.find(r=>r.brand===newsTop).news)} 則）`:"；其他家新聞則數還沒填"}。`);
+ L.push(`【社群】君悅 FB 每篇互動率 ${me.fbR.t}（六家第 ${fbr.indexOf(me.brand)+1 || "–"}）、IG ${me.igR.t}（${igr.length<6?"有資料的 "+igr.length+" 家中":""}第 ${igr.indexOf(me.brand)+1 || "–"}）。IG 互動率最高為${igr[0]||"–"}。`);
+ const gr=p=>rankOf(R.map(r=>({brand:r.brand,v:r[p+"G"]?r[p+"G"].g:null})),"v");
+ if(me.igG||me.fbG){const ig=gr("ig"),fb=gr("fb");const top=ig[0]?R.find(r=>r.brand===ig[0]):null;
+  L.push(`【粉絲】君悅 IG ${fmt(me.igF)} 人${me.igG?`，較上週 ${me.igG.t}（${me.igG.gt}），成長率${ig.length<6?"有資料的 "+ig.length+" 家中":"六家"}第 ${ig.indexOf(me.brand)+1}`:""}；FB ${fmt(me.fbF)} 人${me.fbG?`，${me.fbG.t}（${me.fbG.gt}）`:""}。${top&&top.brand!==me.brand?`IG 成長最快為${top.brand}（${top.igG.gt}）。`:top?"IG 成長率六家最快。":""}粉絲數已人工確認 ${BR.filter(b=>confOf(b)).length}／6 家。`)}
+ return L.join("\n");
+}
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.dataset.conf!==undefined){const b=BR[+t.dataset.conf];st.conf=st.conf||{};if(t.checked)st.conf[b]=today();else delete st.conf[b];save();render();return}
+ if(t.dataset.f){const r=st.rows[+t.dataset.i];r[t.dataset.f]=t.value;if(t.dataset.f==="sov"&&st.stale)st.stale=st.stale.filter(b=>b!==r.brand);if((t.dataset.f==="fbF"||t.dataset.f==="igF")&&st.conf&&st.conf[r.brand]){delete st.conf[r.brand];drawTable(calc())}save();render(false)}
+ else if(t.id==="wk"){st.wk=t.value;save();render(false)}});
+document.querySelectorAll('[role=tab]').forEach(b=>b.onclick=()=>{tab=b.id.slice(2);document.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute("aria-selected",x===b));render()});
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("sum").textContent);$("msg").textContent="已複製，可貼進週報。"}catch(err){$("msg").textContent="這個瀏覽器不讓網頁寫入剪貼簿，請手動選取文字複製。"}};
+$("apply").onclick=()=>{
+ const lines=$("paste").value.trim().split(/\r?\n/).filter(l=>l.trim());
+ if(lines.length<2){$("pmsg").textContent="至少要有一列欄名和一列數字。";return}
+ const sp=l=>l.split(l.includes("\t")?"\t":",").map(s=>s.trim());
+ const head=sp(lines[0]).map(h=>ALIAS[h.replace(/\s/g,"")]||null);
+ if(!head.includes("brand")){$("pmsg").textContent="第一列找不到「品牌」欄。";return}
+ const KW=[["君悅","grand hyatt","hyatt"],["喜來登","sheraton"],["晶華","regent"],["洲際","intercontinental"],["文華東方","東方文華","mandarin"],["遠東","香格里拉","shangri"]];
+ const done=new Set(),miss=[];
+ lines.slice(1).forEach(l=>{const c=sp(l),b=String(c[head.indexOf("brand")]||"").toLowerCase();const i=KW.findIndex(ks=>ks.some(k=>b.includes(k)));
+  if(i<0){miss.push(c[head.indexOf("brand")]);return}const r=st.rows[i];head.forEach((h,k)=>{if(h&&h!=="brand"&&c[k]!==undefined){if((h==="fbF"||h==="igF")&&st.conf&&r[h]!==c[k])delete st.conf[r.brand];r[h]=c[k]}});done.add(i)});
+ st.stale=BR.filter((b,i)=>!done.has(i));
+ save();render();
+ $("pmsg").innerHTML=`已更新 ${done.size} 個品牌。`+(st.stale.length?`<b class="down">沒有更新：${esc(st.stale.join("、"))}，占比會用它們舊的或空白的數字。</b>`:"")+(miss.length?` 認不出的名稱：${esc(miss.join("、"))}`:"");
+};
+$("roll").onclick=()=>{st.hist=[...(st.hist||[]),{wk:st.wk||`第 ${(st.hist||[]).length+1} 筆紀錄`,f:snap()}].slice(-104);st.rows.forEach(r=>{r.sovL=r.sov;r.fbEL=r.fbE;r.igEL=r.igE;["sov","news","pos","neg","fbP","fbE","igP","igE"].forEach(f=>r[f]="")});st.wk="";st.stale=[];st.conf={};save();render();$("pmsg").textContent="本週數字已存為上週，粉絲數也記入「粉絲追蹤」歷史。請填新一週的數字，粉絲數先沿用，核對後重新勾選人工確認。"};
+$("reset").onclick=()=>{st=sample();save();render();$("pmsg").textContent="已回到範例數字。"};
+[["p-ig",()=>plat=1],["p-fb",()=>plat=0],["m-n",()=>mode="n"],["m-g",()=>mode="g"]].forEach(([id,f])=>$(id).onclick=()=>{f();$(id).parentNode.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.id===id));drawFan()});
+$("copyH").onclick=async()=>{const pts=[...(st.hist||[]),{wk:st.wk||"本週",f:snap()}];
+ const head=["週次",...BR.flatMap(b=>[b+" FB",b+" IG"])].join("\t");
+ const rows=pts.map(p=>[p.wk,...BR.flatMap(b=>(p.f[b]||[null,null]).map(v=>v===null?"":v))].join("\t"));
+ try{await navigator.clipboard.writeText([head,...rows].join("\n"));$("hmsg").textContent=`已複製 ${pts.length} 週粉絲紀錄，可直接貼進 Excel。`}catch(err){$("hmsg").textContent="這個瀏覽器不讓網頁寫入剪貼簿。"}};
+window.wcSet=s=>{st=s;render();return calc()};window.wcCalc=()=>calc();
+render();
+}
+</script>
+</body>
+</html>
