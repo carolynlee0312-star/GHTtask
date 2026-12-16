@@ -208,7 +208,7 @@ const S=[[12,6,12,12,0,80000,null,null,null,15000,null,null,null],[1,2,1,1,0,590
 // IG followers recorded 2026-12-12 (official pages); compared with 2026-12-16 above
 const IG1212=[15000,6081,27600,10900,33000,14600];
 const sample=()=>{const o=({wk:"2026/11/1–12/15（IG 粉絲 12/16 擷取）",rows:BR.map((b,i)=>Object.fromEntries([["brand",b],...F.map((f,j)=>[f,S[i][j]===null?"":String(S[i][j])])]))});o.hist=[{wk:"IG 擷取 12/12",f:Object.fromEntries(BR.map((b,i)=>[b,[null,IG1212[i]]]))}];o.conf={"台北君悅":"2026-12-16"};return o};
-const KEY="weekly-comp-v5";
+const KEY="weekly-comp-v6";
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 const confOf=b=>(st.conf||{})[b]||"";
 // demo history: weeks 41-48 back-computed from week 49 with small weekly growth (fictional trend)
