@@ -46,7 +46,7 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--me);outl
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{font-size:13px;color:var(--mute);font-weight:500;text-align:right;padding:6px 6px;white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
-.nt td,.nt th{text-align:left;white-space:normal;vertical-align:top}.nt td:nth-child(3),.nt th:nth-child(3){text-align:center;white-space:nowrap}.nt td:first-child{white-space:nowrap}
+.nt td,.nt th{text-align:left;white-space:normal;vertical-align:top}.nt td:nth-child(3),.nt th:nth-child(3){text-align:center;white-space:nowrap}.nt td:first-child{white-space:nowrap}.ct td,.ct th{text-align:right!important;white-space:nowrap}.ct td:first-child,.ct th:first-child{text-align:left!important}.ct tr.why td{border-top:0;text-align:left!important;white-space:normal;color:var(--mute);font-size:14px;padding-bottom:10px}.ct tr.why+tr td{border-top:1px solid var(--rule)}
 td{padding:4px 6px;border-top:1px solid var(--rule);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 td input{width:88px;text-align:right;min-height:40px;padding:6px 8px}
 tr.me td:first-child{color:var(--me);font-weight:700}
@@ -158,6 +158,22 @@ svg text{font:13px "Geist","Noto Sans TC",sans-serif;fill:var(--mute);paint-orde
    <tr><td>台北遠東</td><td>遠企聖誕樹、公益明信片、羊年禮盒近 20 款、香格里拉號跨年派對</td><td>中</td><td class="down">12/14 旭蟹鎘超標食安新聞</td></tr>
    <tr><td>台北喜來登</td><td>只有官網更新：聖誕甜點、禮籃、年菜 9,888 元</td><td>低</td><td>幾乎沒有媒體曝光</td></tr>
   </table></div>
+  <h2 style="margin-top:16px">和上個月同時段比較（10/1–11/15 → 11/1–12/15）</h2>
+  <div class="scroll"><table class="nt ct">
+   <tr><th style="text-align:left">飯店</th><th>上期</th><th>本期</th><th>變化</th></tr>
+   <tr class="me"><td>台北君悅</td><td>6</td><td>12</td><td class="up">+100%</td></tr><tr class="why"><td colspan="4">占比 12.5%→21.4%｜上期只有線上旅展；本期聖誕點燈、聖誕餐、年菜、除夕加開接連發稿</td></tr>
+   <trNone><td>台北晶華</td><td>12</td><td>13</td><td class="up">+8%</td></tr><tr class="why"><td colspan="4">占比 25.0%→23.2%｜上期萬聖節、秋蟹季，另有 1 則員工盜刷判決負面新聞；本期 LV 聖誕樹、營收新高，零負面</td></tr>
+   <trNone><td>台北洲際</td><td>14</td><td>8</td><td class="down">−43%</td></tr><tr class="why"><td colspan="4">占比 29.2%→14.3%｜10/8 開幕的報導高峰過去，本期改打跨年煙火房</td></tr>
+   <trNone><td>台北遠東</td><td>8</td><td>17</td><td class="up">+113%</td></tr><tr class="why"><td colspan="4">占比 16.7%→30.4%｜上期線上旅展、萬里蟹季；本期增加的主要是旭蟹食安負面新聞（11 則）</td></tr>
+   <trNone><td>台北文華東方</td><td>6</td><td>5</td><td class="down">−17%</td></tr><tr class="why"><td colspan="4">占比 12.5%→8.9%｜上期粉紅十月、萬聖派對、徵才；本期聖誕聯名，量差不多</td></tr>
+   <trNone><td>台北喜來登</td><td>2</td><td>1</td><td class="down">−50%</td></tr><tr class="why"><td colspan="4">占比 4.2%→1.8%｜兩期都幾乎沒有媒體曝光</td></tr>
+   <trNone><td><b>合計</b></td><td>48</td><td>56</td><td class="up">+17%</td></tr><tr class="why"><td colspan="4">進入聖誕、年菜檔期，整體報導量增加</td></tr>
+  </table></div>
+  <ul class="alerts" style="margin-top:8px">
+   <li><b>君悅：</b>報導量翻倍，排名從第 4 升到第 3，正面報導 6→12 則，是六家裡正面報導增加最多的。</li>
+   <li><b>競爭態勢：</b>上個月的話題中心是洲際開幕，這個月轉到聖誕檔期，主要對手變回晶華。遠東量多但大多是負面。</li>
+   <li><b>粉絲：</b>上個月沒有留下 IG／FB 粉絲紀錄，這次無法比較；從 12/12 開始已有紀錄，下個月就能比。</li>
+  </ul>
   <h2 style="margin-top:16px">下週可以做的事</h2>
   <ul class="alerts">
    <li>用「除夕圍爐加開第二輪」和「年菜早鳥 88 折到 1/18」再推一波社群。</li>
@@ -179,7 +195,7 @@ svg text{font:13px "Geist","Noto Sans TC",sans-serif;fill:var(--mute);paint-orde
   </div>
   <div class="msg" id="pmsg" role="status"></div>
  </div>
- <p class="note" style="margin-top:14px">資料說明（2026/11/1–12/15）：「聲量」與「新聞則數」是用公開網路新聞搜尋找到的報導篇數，同一篇被多家轉載時，同一媒體集團只算一次；這不是輿情監測工具的完整統計，只能看相對多寡。正面／負面依標題判斷，節慶、餐飲與營收新聞算正面。期間只有一期，所以沒有「上週」可比，週變化顯示「–」。IG 粉絲取自各官方帳號頁面（12/12 與 12/16 兩次擷取；君悅 1.5 萬為你提供的數字；競品是頁面顯示的四捨五入 K 值，±50 人內的變化可能只是進位差）。FB 粉絲是網路搜尋快照，日期不一。FB／IG 貼文數與互動數沒有公開來源，要從 Meta 後台或監測工具匯出後貼上。資料只存在這台電腦的瀏覽器。</p>
+ <p class="note" style="margin-top:14px">資料說明（2026/11/1–12/15）：「聲量」與「新聞則數」是用公開網路新聞搜尋找到的報導篇數，同一篇被多家轉載時，同一媒體集團只算一次；這不是輿情監測工具的完整統計，只能看相對多寡。正面／負面依標題判斷，節慶、餐飲與營收新聞算正面。「上期」是前一個月同時段 10/1–11/15，用同樣方法搜尋計數；兩段在 11/1–11/15 重疊，重疊期間的報導兩邊都算（洲際 3 則、晶華 1 則）。IG 粉絲取自各官方帳號頁面（12/12 與 12/16 兩次擷取；君悅 1.5 萬為你提供的數字；競品是頁面顯示的四捨五入 K 值，±50 人內的變化可能只是進位差）。FB 粉絲是網路搜尋快照，日期不一。FB／IG 貼文數與互動數沒有公開來源，要從 Meta 後台或監測工具匯出後貼上。資料只存在這台電腦的瀏覽器。</p>
 </div>
 </section>
 
@@ -188,7 +204,7 @@ svg text{font:13px "Geist","Noto Sans TC",sans-serif;fill:var(--mute);paint-orde
 const BR=["台北君悅","台北喜來登","台北晶華","台北洲際","台北文華東方","台北遠東"];
 const F=["sov","sovL","news","pos","neg","fbF","fbP","fbE","fbEL","igF","igP","igE","igEL"];
 const ALIAS={"品牌":"brand","本週聲量":"sov","上週聲量":"sovL","新聞則數":"news","正面":"pos","負面":"neg","FB粉絲":"fbF","FB貼文":"fbP","FB互動":"fbE","上週FB互動":"fbEL","IG粉絲":"igF","IG貼文":"igP","IG互動":"igE","上週IG互動":"igEL"};
-const S=[[12,null,12,12,0,80000,null,null,null,15000,null,null,null],[1,null,1,1,0,59000,null,null,null,6070,null,null,null],[13,null,13,13,0,198000,null,null,null,27700,null,null,null],[8,null,8,8,0,40000,null,null,null,10900,null,null,null],[5,null,5,5,0,264000,null,null,null,33100,null,null,null],[17,null,17,6,11,174000,null,null,null,14500,null,null,null]];
+const S=[[12,6,12,12,0,80000,null,null,null,15000,null,null,null],[1,2,1,1,0,59000,null,null,null,6070,null,null,null],[13,12,13,13,0,198000,null,null,null,27700,null,null,null],[8,14,8,8,0,40000,null,null,null,10900,null,null,null],[5,6,5,5,0,264000,null,null,null,33100,null,null,null],[17,8,17,6,11,174000,null,null,null,14500,null,null,null]];
 // IG followers recorded 2026-12-12 (official pages); compared with 2026-12-16 above
 const IG1212=[15000,6081,27600,10900,33000,14600];
 const sample=()=>{const o=({wk:"2026/11/1–12/15（IG 粉絲 12/16 擷取）",rows:BR.map((b,i)=>Object.fromEntries([["brand",b],...F.map((f,j)=>[f,S[i][j]===null?"":String(S[i][j])])]))});o.hist=[{wk:"IG 擷取 12/12",f:Object.fromEntries(BR.map((b,i)=>[b,[null,IG1212[i]]]))}];o.conf={"台北君悅":"2026-12-16"};return o};
@@ -253,7 +269,7 @@ const rankOf=(R,key)=>[...R].filter(r=>Number.isFinite(r[key])).sort((a,b)=>b[ke
 
 function drawTable(c){
  const R=c.R,mx=Math.max(1,...R.map(r=>r.sov||0));
- const H={sov:["品牌","本週聲量","上週聲量","占比","週變化"],news:["品牌","新聞則數","正面","負面","正面率"],fan:["品牌","FB 粉絲","週增加","成長率","IG 粉絲","週增加","成長率","人工確認"],fb:["品牌","粉絲","本週貼文","總互動","上週互動","每篇互動率","互動週變化"],ig:["品牌","粉絲","本週貼文","總互動","上週互動","每篇互動率","互動週變化"]}[tab];
+ const H={sov:["品牌","本期聲量","上期聲量","占比","變化"],news:["品牌","新聞則數","正面","負面","正面率"],fan:["品牌","FB 粉絲","週增加","成長率","IG 粉絲","週增加","成長率","人工確認"],fb:["品牌","粉絲","本週貼文","總互動","上週互動","每篇互動率","互動週變化"],ig:["品牌","粉絲","本週貼文","總互動","上週互動","每篇互動率","互動週變化"]}[tab];
  const row=(r,i)=>{const me=i===0?' class="me"':"";
   if(tab==="sov")return `<tr${me}><td>${esc(r.brand)}</td><td>${inp(i,"sov")}</td><td>${inp(i,"sovL")}</td><td><span class="bar" style="width:${(r.sov||0)/mx*60}px"></span>${r.shareShow===null?"–":pct(r.shareShow)}</td><td>${wcell(r.sovW)}</td></tr>`;
   if(tab==="news")return `<tr${me}><td>${esc(r.brand)}</td><td>${inp(i,"news")}</td><td>${inp(i,"pos")}</td><td>${inp(i,"neg")}</td><td>${r.newsBad?'<span class="down">正負面超過則數</span>':r.news===0?"本週無新聞":r.posR===null?"–":pct(r.posR,0)}</td></tr>`;
@@ -313,7 +329,7 @@ function render(full){
  const sr=rankOf(R,"share");
  $("sovT").textContent=st.wk?`${st.wk} 聲量占比`:"本週聲量占比";
  $("r1").textContent=me.shareShow===null?"–":pct(me.shareShow);
- $("n1").innerHTML=me.shareShow===null?"":`六家第 ${sr.indexOf(me.brand)+1} 名｜聲量週變化 ${wcell(me.sovW)}`;
+ $("n1").innerHTML=me.shareShow===null?"":`六家第 ${sr.indexOf(me.brand)+1} 名｜聲量較上期 ${wcell(me.sovW)}`;
  $("r2").textContent=me.news===0?"無新聞":me.posR===null?"–":pct(me.posR,0);
  $("n2").textContent=me.news>0?`${fmt(me.news)} 則新聞，正面 ${fmt(me.pos||0)}、負面 ${fmt(me.neg||0)}`:"";
  $("r3").textContent=me.igR.t;
@@ -340,7 +356,7 @@ function summary(c,sr,igr){
  const newsTop=rankOf(R,"news")[0];
  const fbr=rankOf(R.map(r=>({brand:r.brand,v:r.fbR.v??null})),"v");
  const L=[];
- L.push(`【聲量】${st.wk||"本週"}${c.n===6?"六家":" "+c.n+" 家（缺 "+(6-c.n)+" 家）"}合計 ${fmt(c.tot)} 則，君悅占 ${pct(me.shareShow)}，排名第 ${sr.indexOf(me.brand)+1}${me.sovW.k!=="na"?`，聲量較上週 ${me.sovW.t}`:""}。${top.brand===me.brand?"本週聲量第一。":`第一名為${top.brand}（${pct(top.shareShow)}）。`}${big.length?`週變化超過 ±30%：${big.join("、")}。`:""}`);
+ L.push(`【聲量】${st.wk||"本週"}${c.n===6?"六家":" "+c.n+" 家（缺 "+(6-c.n)+" 家）"}合計 ${fmt(c.tot)} 則，君悅占 ${pct(me.shareShow)}，排名第 ${sr.indexOf(me.brand)+1}${me.sovW.k!=="na"?`，聲量較上期 ${me.sovW.t}`:""}。${top.brand===me.brand?"本週聲量第一。":`第一名為${top.brand}（${pct(top.shareShow)}）。`}${big.length?`變化超過 ±30%：${big.join("、")}。`:""}`);
  L.push(`【新聞】君悅 ${fmt(me.news||0)} 則${me.news>0?`，正面 ${fmt(me.pos||0)} 則、負面 ${fmt(me.neg||0)} 則`:""}${newsTop?`；曝光最多為${newsTop}（${fmt(R.find(r=>r.brand===newsTop).news)} 則）`:"；其他家新聞則數還沒填"}。`);
  if(me.fbR.k==="na"&&me.igR.k==="na")L.push("【社群】FB／IG 貼文數與互動數還沒匯入（要從 Meta 後台或監測工具匯出），互動率先空白。");
  else L.push(`【社群】君悅 FB 每篇互動率 ${me.fbR.t}（六家第 ${fbr.indexOf(me.brand)+1 || "–"}）、IG ${me.igR.t}（${igr.length<6?"有資料的 "+igr.length+" 家中":""}第 ${igr.indexOf(me.brand)+1 || "–"}）。IG 互動率最高為${igr[0]||"–"}。`);
